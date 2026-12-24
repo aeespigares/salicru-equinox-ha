@@ -1,26 +1,24 @@
 #!/usr/bin/with-contenv bashio
 
-bashio::log.info "Salicru EQUINOX: iniciando run.sh"
-bashio::log.info "Salicru EQUINOX: obteniendo configuración MQTT..."
+bashio::log.info "Salicru EQUINOX: diagnóstico de Supervisor y MQTT"
 
-MQTT_CONFIG="$(bashio::services mqtt)"
-
-if [ -z "${MQTT_CONFIG}" ] || [ "${MQTT_CONFIG}" = "null" ]; then
-    bashio::log.error "Supervisor no ha proporcionado la configuración MQTT."
+bashio::log.info "Comprobando token de Supervisor..."
+if [ -z "${SUPERVISOR_TOKEN}" ]; then
+    bashio::log.error "SUPERVISOR_TOKEN no está disponible."
     exit 1
 fi
 
-export MQTT_HOST="$(bashio::services mqtt 'host')"
-export MQTT_PORT="$(bashio::services mqtt 'port')"
-export MQTT_USER="$(bashio::services mqtt 'username')"
-export MQTT_PASSWORD="$(bashio::services mqtt 'password')"
+bashio::log.info "Token disponible."
 
-if [ -z "${MQTT_HOST}" ] || [ -z "${MQTT_PORT}" ]; then
-    bashio::log.error "Faltan host o puerto en la configuración MQTT."
-    exit 1
-fi
+bashio::log.info "Consultando servicios registrados..."
+SERVICES="$(bashio::api.supervisor GET /services)"
+bashio::log.info "Respuesta de /services:"
+bashio::log.info "${SERVICES}"
 
-bashio::log.info "Salicru EQUINOX: MQTT configurado en ${MQTT_HOST}:${MQTT_PORT}"
-bashio::log.info "Salicru EQUINOX: iniciando Python..."
+bashio::log.info "Consultando servicio MQTT..."
+MQTT_CONFIG="$(bashio::api.supervisor GET /services/mqtt)"
+bashio::log.info "Respuesta de /services/mqtt:"
+bashio::log.info "${MQTT_CONFIG}"
 
-exec /opt/venv/bin/python -u /app/run.py
+bashio::log.info "Fin del diagnóstico."
+sleep 300
