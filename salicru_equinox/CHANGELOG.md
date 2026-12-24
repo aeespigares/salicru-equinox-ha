@@ -2,7 +2,7 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
-## [1.1.9]
+## [1.1.12]
 
 ### Añadido
 
