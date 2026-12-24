@@ -12,7 +12,7 @@ App para [Home Assistant](https://www.home-assistant.io/) que permite integrar i
 La aplicación consulta periódicamente los datos de una o varias instalaciones a través de la plataforma EQUINOX y los publica mediante MQTT Discovery, de forma que Home Assistant crea automáticamente un dispositivo por planta y sus sensores.
 
 > **Estado del proyecto:** funcional y en desarrollo.
-> **Versión actual:** 1.1.9
+> **Versión actual:** 1.1.12
 >
 > ☕ Si esta App te resulta útil y quieres apoyar su desarrollo y mantenimiento, puedes invitarme a un café en [Buy Me a Coffee](https://buymeacoffee.com/aeespigaresdesarrollo). ¡Gracias por apoyar el proyecto!
 
@@ -559,7 +559,7 @@ Si propones cambios, intenta mantener la compatibilidad con las versiones actual
 
 ## 📝 Historial de versiones
 
-### 1.1.9
+### 1.1.12
 
 - Añadido el sensor **Demanda planta**.
 - El sensor expone en kW el valor de `powerDailyConsumption` proporcionado por el endpoint `/plants/{Plant ID}/realTime`.
